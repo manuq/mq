@@ -52,12 +52,45 @@ bisync *flags:
 	exit "$status"
 
 # Don't run it in a copy that is already synced: --resync makes this side
-# win, so files deleted elsewhere would come back.
+# win, so files deleted elsewhere would come back. Use resync instead.
 # Set up a new copy, in an empty folder that only has this justfile
 first-sync:
 	touch RCLONE_TEST
 	rclone bisync --resync \
 	{{bisync-options}} "{{notes-directory}}" "{{remote-destination}}"
+
+# After a critical error, bisync renames its listings and every later run
+# aborts with "cannot find prior Path1 or Path2 listings". This starts over,
+# keeping the newer version of each file. Nothing is deleted, so files deleted
+# since the last good sync come back. Try it first with --dry-run.
+# Recover from "Bisync aborted. Must run --resync to recover"
+resync *flags:
+	rclone bisync --resync --resync-mode newer {{flags}} \
+	{{bisync-options}} "{{notes-directory}}" "{{remote-destination}}"
+
+# Logseq saves while typing. A sync that uploads a page while it's being
+# saved fails with a critical error, which needs resync. The systemd service
+# runs this first, so the sync starts once nothing changed in the notes for
+# quiet-seconds, or after about max-wait-seconds of continuous changes.
+# inotifywait comes from Homebrew's inotify-tools. It's called by its full path
+# because Homebrew isn't in the PATH of systemd services.
+[private]
+wait-until-quiet quiet-seconds="20" max-wait-seconds="600":
+	#!/usr/bin/bash
+	set -euo pipefail
+	inotifywait=/home/linuxbrew/.linuxbrew/bin/inotifywait
+	# inotifywait exits with 0 when there was an event, and with 2 when
+	# quiet-seconds passed without any.
+	while (( SECONDS < {{max-wait-seconds}} )); do
+		status=0
+		"$inotifywait" -qq -r -t {{quiet-seconds}} \
+			-e close_write,modify,create,delete,move pages journals || status=$?
+		case "$status" in
+			0) ;;
+			2) exit 0 ;;
+			*) exit "$status" ;;
+		esac
+	done
 
 # Sync this copy automatically: when notes change, and periodically
 enable-automatic-sync:

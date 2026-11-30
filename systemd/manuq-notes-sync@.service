@@ -8,7 +8,8 @@ OnFailure=notify-failure@%n.service
 
 [Service]
 Type=oneshot
-# Wait a bit, so a burst of edits (like Logseq saving while typing) ends up
-# in a single sync.
-ExecStartPre=/usr/bin/sleep 30
+# Wait until the notes stop changing, so a burst of edits (like Logseq saving
+# while typing) ends up in a single sync, and no page is uploaded while it's
+# being saved.
+ExecStartPre=/usr/bin/just --justfile /%I/justfile --working-directory /%I wait-until-quiet
 ExecStart=/usr/bin/just --justfile /%I/justfile --working-directory /%I do-sync
