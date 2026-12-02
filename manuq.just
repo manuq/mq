@@ -20,6 +20,10 @@ mod notes "~/manuq-notes"
 flatpak-update:
     flatpak update -y
 
+# Copy the game launchers of the Steam Flatpak to the host, launching through Flatpak
+steam-desktop-files:
+    @"{{ mq_repo }}/scripts/steam-desktop-files.sh"
+
 # Show disk usage summary for home directory
 disk:
     du -sh ~/* ~/.local 2>/dev/null | sort -rh | head -20
