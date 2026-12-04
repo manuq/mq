@@ -95,6 +95,10 @@ threadbare-encode-last-recording:
 threadbare-encode-last-recording-audio:
     @"{{ mq_repo }}/scripts/threadbare-encode-recording.sh" --audio "{{ threadbare_dir }}"
 
+# Play a Threadbare test scene in a window (fzf if no name). --record records it, other arguments go to Godot
+threadbare-test name="" *godot_args:
+    @"{{ mq_repo }}/scripts/threadbare-test.sh" "{{ threadbare_repo }}" {{ name }} {{ godot_args }}
+
 # Print the Co-authored-by trailer for a GitHub user, to paste into a commit message
 threadbare-get-coauthored username:
     #!/usr/bin/bash

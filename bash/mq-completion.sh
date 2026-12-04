@@ -32,6 +32,14 @@ _mq_complete() {
         return
     fi
 
+    # Test names for threadbare-test, from the test scenes that the script finds.
+    if ((COMP_CWORD == 2)) && [[ $first == threadbare-test ]]; then
+        local tests
+        tests=$(~/repos/mq/scripts/threadbare-test.sh ~/godot-projects/threadbare --list 2>/dev/null)
+        mapfile -t COMPREPLY < <(compgen -W "$tests" -- "$cur")
+        return
+    fi
+
     # Recipe arguments: fall back to bash's default file name completion.
     compopt -o default
     COMPREPLY=()
