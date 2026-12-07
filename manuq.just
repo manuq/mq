@@ -159,6 +159,10 @@ threadbare-update-wiki-scene-graphs:
     echo "  git commit -m \"Update quest scene graphs\""
     echo "  git push"
 
+# Pile the commit messages of the current Threadbare branch into a pull request description, and copy it
+threadbare-pr-description base="origin/main":
+    @"{{ mq_repo }}/scripts/threadbare-pr-description.py" "{{ threadbare_repo }}" "{{ base }}"
+
 # Copy MANUQ/daily-report.md to the clipboard as rich text, to paste in Slack
 threadbare-report-to-clipboard:
     @"{{ mq_repo }}/scripts/report_to_slack.py" "{{ threadbare_repo }}/MANUQ/daily-report.md"
