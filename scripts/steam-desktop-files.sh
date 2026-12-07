@@ -4,12 +4,37 @@
 # outside of it. Copy them to ~/.local/share/applications launching through
 # the Flatpak instead, along with their icons. Safe to run again: launchers
 # and icons of games that are no longer installed are removed.
+#
+# The apps in the allowlist below are launched directly instead, without
+# starting Steam. Only add native Linux apps that were checked to run with
+# Steam closed: no cloud saves, achievements or updates while running this way.
 set -euo pipefail
 
 steam_app=com.valvesoftware.Steam
 src="$HOME/.var/app/$steam_app/.local/share"
 dest="$HOME/.local/share"
+common="$src/Steam/steamapps/common"
 exec_prefix="Exec=flatpak run $steam_app steam://rungameid/"
+# Marks the launchers written by this script, to remove them when the app is
+# no longer installed.
+marker=X-Steam-Desktop-Files=true
+
+# Steam app ID -> executable, relative to steamapps/common.
+declare -A run_without_steam=(
+    # Aseprite ships a steam_appid.txt, so it doesn't relaunch itself through
+    # Steam when started directly.
+    [431730]="Aseprite/aseprite"
+)
+
+# Quote a path for an Exec key, as the Desktop Entry Specification says.
+quote_exec() {
+    local escaped=$1
+    escaped=${escaped//\\/\\\\}
+    escaped=${escaped//\"/\\\"}
+    escaped=${escaped//\`/\\\`}
+    escaped=${escaped//\$/\\\$}
+    printf '"%s"' "$escaped"
+}
 
 mkdir -p "$dest/applications"
 
@@ -21,14 +46,34 @@ for file in "$src"/applications/*.desktop; do
         echo "skip    $name (not a Steam game launcher)"
         continue
     fi
-    sed "s|^Exec=steam steam://rungameid/|$exec_prefix|" "$file" >"$dest/applications/$name"
-    echo "copied  $name"
+    app_id=$(sed -n 's|^Exec=steam steam://rungameid/\([0-9]*\).*|\1|p' "$file")
+    executable=${run_without_steam[$app_id]:-}
+    if [[ -n $executable ]]; then
+        executable="$common/$executable"
+        if [[ ! -x $executable ]]; then
+            echo "skip    $name (no executable $executable)"
+            continue
+        fi
+        # Path= because games often expect to start in their own folder.
+        # Passed in the environment, because awk -v would process the backslashes.
+        grep -v '^Path=' "$file" |
+            EXEC_LINE="Exec=$(quote_exec "$executable")" PATH_LINE="Path=$(dirname "$executable")" \
+                awk '/^Exec=/ { print ENVIRON["EXEC_LINE"]; print ENVIRON["PATH_LINE"]; next } { print }' \
+                >"$dest/applications/$name"
+        how="without Steam"
+    else
+        sed "s|^Exec=steam steam://rungameid/|$exec_prefix|" "$file" >"$dest/applications/$name"
+        how="through Steam"
+    fi
+    echo "$marker" >>"$dest/applications/$name"
+    echo "copied  $name ($how)"
 done
 
 # Only launchers written by this script are considered for removal.
 for file in "$dest"/applications/*.desktop; do
     name=$(basename "$file")
-    if grep -q "^$exec_prefix" "$file" && [[ ! -e "$src/applications/$name" ]]; then
+    # The Exec check is for launchers written before the marker existed.
+    if grep -qx -e "$marker" -e "^$exec_prefix.*" "$file" && [[ ! -e "$src/applications/$name" ]]; then
         rm "$file"
         echo "removed $name"
     fi
