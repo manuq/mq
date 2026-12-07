@@ -26,6 +26,9 @@ link bin/mq ~/.local/bin/mq
 link manuq.just ~/.local/share/just/manuq.just
 link bash/mq-completion.sh ~/.bashrc.d/mq-completion.sh
 link emacs/flatpak-server.el ~/repos/prelude/personal/flatpak-server.el
+link aseprite/export-layers.lua ~/.config/aseprite/scripts/export-layers.lua
+link aseprite/show-layers-by-prefix.lua ~/.config/aseprite/scripts/show-layers-by-prefix.lua
+link aseprite/swap-colors.lua ~/.config/aseprite/scripts/swap-colors.lua
 link systemd/manuq-notes-sync@.service ~/.config/systemd/user/manuq-notes-sync@.service
 link systemd/manuq-notes-sync@.timer ~/.config/systemd/user/manuq-notes-sync@.timer
 link systemd/manuq-notes-sync@.path ~/.config/systemd/user/manuq-notes-sync@.path
