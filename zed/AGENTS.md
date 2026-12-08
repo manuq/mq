@@ -179,6 +179,12 @@ them.
   two-space indents, links as [descriptive text](url).
 - `mq threadbare-report-to-clipboard` copies it as rich text for Slack.
 
+### Wiki
+
+- The wiki (github.com/endlessm/threadbare/wiki) is cloned in
+  ~/repos/threadbare.wiki. Read the Markdown there instead of fetching
+  the web page, after a `git -C ~/repos/threadbare.wiki pull`.
+
 ### XP Summaries
 
 Use the `threadbare-xp-summary` skill.
