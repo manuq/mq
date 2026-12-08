@@ -18,6 +18,10 @@ _mq_complete() {
     done
 
     if ((COMP_CWORD == 1)); then
+        if [[ $cur == -* ]]; then
+            mapfile -t COMPREPLY < <(compgen -W "--choose" -- "$cur")
+            return
+        fi
         mapfile -t COMPREPLY < <(compgen -W "${top[*]} ${modules[*]}" -- "$cur")
         return
     fi

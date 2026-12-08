@@ -16,6 +16,7 @@ remote-destination := if path_exists(remote-file) == "true" { trim(read(remote-f
 # <name>.conflict1, to check if anything is missing.
 bisync-options := '-v --track-renames --check-access --resilient --exclude=logseq/bak/** --exclude=/justfile --conflict-resolve newer --conflict-loser num'
 
+[private]
 default:
 	@just --list
 

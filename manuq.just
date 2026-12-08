@@ -4,9 +4,11 @@
 # would point at the link instead.
 mq_repo := home_directory() / "repos/mq"
 
-# List available recipes
+# List available recipes. Private, so mq --choose doesn't offer it.
+[private]
 default:
     @just --justfile ~/.local/share/just/manuq.just --list
+    @echo "Run mq --choose to pick recipes from a list, with their documentation."
 
 # ── Modules ──────────────────────────────────────────────
 
