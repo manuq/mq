@@ -27,7 +27,6 @@ link manuq.just ~/.local/share/just/manuq.just
 link bash/mq-completion.sh ~/.bashrc.d/mq-completion.sh
 link emacs/flatpak-server.el ~/repos/prelude/personal/flatpak-server.el
 link zed/AGENTS.md ~/.config/zed/AGENTS.md
-link aseprite/export-layers.lua ~/.config/aseprite/scripts/export-layers.lua
 link aseprite/show-layers-by-prefix.lua ~/.config/aseprite/scripts/show-layers-by-prefix.lua
 link aseprite/show-only-001-layers.lua ~/.config/aseprite/scripts/show-only-001-layers.lua
 link aseprite/swap-colors.lua ~/.config/aseprite/scripts/swap-colors.lua
