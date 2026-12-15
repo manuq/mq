@@ -1,5 +1,10 @@
 # manuq's personal instructions
 
+This file is the single memory for every agent. Zed reads it as
+~/.config/zed/AGENTS.md and Claude Code as ~/.claude/CLAUDE.md, both
+linked by install.sh. When I ask you to remember something, add it
+here, in ~/repos/mq/zed/AGENTS.md, not in the agent's own memory.
+
 ## Writing style
 
 For prose I will publish or edit: commit bodies, docs, READMEs, drafts.
@@ -32,6 +37,7 @@ Not for code or code comments.
 
 - Run Godot with `flatpak run --command=godot org.godotengine.Godot`.
   The Flatpak cannot see /tmp, so paths given to it must be under home.
+  Not the Backstitch build in ~/Descargas.
 - `--headless --path . --check-only --script res://file.gd` checks a
   script, but autoloads are not registered in that mode, so errors about
   them are expected.
@@ -39,7 +45,8 @@ Not for code or code comments.
   tracks master, so read the tag matching the project's version, for
   example `git -C ~/repos/godot show 4.7.2-stable:doc/classes/Node.xml`.
   In class XML, match `<method name="x"[^>]*>` because tags carry
-  attributes.
+  attributes. Don't generate docs with --doctool, the Flatpak build
+  leaves the descriptions empty.
 
 ### .tscn files as text
 
@@ -123,6 +130,8 @@ them.
 - Body describes the changes made by the agent, in markdown.
 - The repo only allows squash merges. To update a PR branch, merge main
   into it instead of rebasing, so nothing needs a force push.
+- Fixup commits can stay on the branch. Don't offer to reword or
+  autosquash branch commits.
 
 ### Checks
 
@@ -157,6 +166,9 @@ them.
   has check(), look(), run_cases() and set_abilities().
 - Run them with
   `GODOT="flatpak run --command=godot org.godotengine.Godot" tools/run-tests.py [scenes or directories]`.
+- Check every change in Godot with such a test. No scripts that extend
+  SceneTree and run with -s (autoloads are missing there), and no
+  scenes that only print.
 - MANUQ/ has a .gdignore, so the editor doesn't list the scratch tests. I
   play any test with `mq threadbare-test [name]`, which uses
   tools/run-tests.py --window and connects to the editor debugger when
@@ -173,6 +185,9 @@ them.
 
 - MANUQ/ at the repo root is ignored by git (global ignore). Put scratch
   scripts, notes and temporary files there.
+- MANUQ/reminders.md is my single list of reminders for later, one
+  "- " item each. Read, count and add reminders there. Don't keep them
+  in memory or start other follow-up files.
 - MANUQ/daily-report.md is my curated daily report for Slack. Only add
   what I tell you to add. You may suggest items, but wait for my OK.
 - Format: a header line like "Today:", then "- " list items, nested with
