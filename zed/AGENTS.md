@@ -15,7 +15,7 @@ Not for code or code comments.
 - No bold at all.
 - Imperative mood when describing a change: "Add", "Fix", not "Added".
 - US spelling: color, behavior, initialization.
-- Hard-wrap paragraphs at about 70 columns. Long list items stay
+- Hard-wrap paragraphs at 80 columns. Long list items stay
   unwrapped, except in commit messages: there, wrap them too, with a
   two-space indent for the continuation lines.
 - Bullet lists instead of markdown tables.
@@ -70,6 +70,8 @@ Not for code or code comments.
   A variable that keeps an old value is a trap too: name it
   previous_anchor_left, not anchor_left.
 - Name by role instead: target_material, root, referenced, span.
+- Name setup functions with "setup" as one word: _setup_projectile(),
+  not _set_up_projectile().
 
 ### Test scenes
 
@@ -122,6 +124,20 @@ Not for code or code comments.
 The project AGENTS.md wins over anything here. In particular, pull
 request descriptions and comments must be human-written, so do not draft
 them.
+
+### Checkouts
+
+Changing the Godot version reimports the whole .godot folder, so each
+version has its own checkout:
+
+- ~/godot-projects/threadbare: main and branches on Godot 4.7.
+- ~/godot-projects/threadbare-for-48: the godot-48 branch, on Godot 4.8.
+
+Work on godot-48 in the second one, and run its Godot from
+~/Descargas/Godot_v4.8-stable_linux.x86_64 until Flathub has 4.8.
+
+This is temporary, until godot-48 is merged into main. Then the
+project moves to 4.8 and this section can go.
 
 ### Commits
 
