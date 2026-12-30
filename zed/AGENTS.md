@@ -144,6 +144,8 @@ project moves to 4.8 and this section can go.
 - Title in the project style `Component: Description`, and include what I
   asked for.
 - Body describes the changes made by the agent, in markdown.
+- When a commit fixes an issue, write the full URL, not just the number:
+  `Fixes https://github.com/endlessm/threadbare/issues/1333`.
 - The repo only allows squash merges. To update a PR branch, merge main
   into it instead of rebasing, so nothing needs a force push.
 - Fixup commits can stay on the branch. Don't offer to reword or
